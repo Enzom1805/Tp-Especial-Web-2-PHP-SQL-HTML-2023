@@ -1,0 +1,35 @@
+<?php require 'templates/header.phtml' ?>
+
+<div class="card mx-auto" style="max-width: 500px;">
+    <div class="card-header">
+        <h2>Agregar Nuevo Producto</h2>
+    </div>
+    <div class="card-body">
+        <form action="agregar" method="POST">
+            <div class="mb-3">
+                <label for="Nombre" class="form-label">Nombre del producto</label>
+                <input type="text" class="form-control" id="Nombre" name="Nombre" required>
+            </div>
+            <div class="mb-3">
+                <label for="Descripcion" class="form-label">Descripción</label>
+                <textarea class="form-control" id="Descripcion" name="Descripcion" rows="3"></textarea>
+            </div>
+            <div class="mb-3">
+                <label for="Precio" class="form-label">Precio</label>
+                <input type="number" step="0.01" class="form-control" id="Precio" name="Precio" required min="1">
+            </div>
+            <div class="mb-3">
+                <label for="CategoriaID" class="form-label">Categoría</label>
+                <select class="form-select" id="CategoriaID" name="CategoriaID" required>
+                    <option selected disabled value="">Selecciona una categoría</option>
+                    <?php foreach ($categorias as $categoria): ?>
+                        <option value="<?= $categoria->CategoriaID ?>"><?= $categoria->Nombre ?></option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Agregar Producto</button>
+        </form>
+    </div>
+</div>
+
+<?php require 'templates/footer.phtml' ?>
